@@ -31,4 +31,8 @@ De API draait daarna op `http://localhost:3000`.
 
 ## Live
 
-De API draait op Render: `https://<naam-van-de-service>.onrender.com` (vul hier de URL van de Web Service in zodra die live staat).
+De API draait op Render: `https://build-voyager1-exp-api.onrender.com`
+
+De route `https://build-voyager1-exp-api.onrender.com/api/v1/voyager` geeft een geldig antwoord.
+
+De gratis service van Render slaapt na ongeveer 15 minuten zonder verkeer, dus het eerste verzoek daarna kan traag zijn.
