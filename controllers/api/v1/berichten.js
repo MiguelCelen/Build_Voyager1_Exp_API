@@ -1,6 +1,10 @@
 import Bericht from '../../../models/api/v1/Bericht.js';
 import { afstand, lichttijd } from '../../../lib/voyager.js';
 
+function foutmelding(error) {
+  return error.errors ? Object.values(error.errors)[0].message : error.message;
+}
+
 export function metStatus(doc, nu = Date.now()) {
   const bericht = doc.toObject();
   const voortgang = Math.min((nu - bericht.verzonden) / (bericht.aankomst - bericht.verzonden), 1);
@@ -42,7 +46,28 @@ export async function create(req, res) {
 
     res.status(201).json({ status: 'success', data: metStatus(bericht, nu) });
   } catch (error) {
-    const melding = error.errors ? Object.values(error.errors)[0].message : error.message;
-    res.status(400).json({ status: 'error', message: melding });
+    res.status(400).json({ status: 'error', message: foutmelding(error) });
+  }
+}
+
+export async function update(req, res) {
+  try {
+    const body = req.body ?? {};
+    const wijziging = {};
+    if (body.naam !== undefined) wijziging.naam = body.naam;
+    if (body.tekst !== undefined) wijziging.tekst = body.tekst;
+
+    const bericht = await Bericht.findByIdAndUpdate(req.params.id, wijziging, {
+      returnDocument: 'after',
+      runValidators: true,
+    });
+
+    if (!bericht) {
+      return res.status(404).json({ status: 'error', message: 'Bericht niet gevonden' });
+    }
+
+    res.json({ status: 'success', data: metStatus(bericht) });
+  } catch (error) {
+    res.status(400).json({ status: 'error', message: foutmelding(error) });
   }
 }
