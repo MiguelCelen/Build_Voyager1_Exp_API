@@ -71,3 +71,17 @@ export async function update(req, res) {
     res.status(400).json({ status: 'error', message: foutmelding(error) });
   }
 }
+
+export async function remove(req, res) {
+  try {
+    const bericht = await Bericht.findByIdAndDelete(req.params.id);
+
+    if (!bericht) {
+      return res.status(404).json({ status: 'error', message: 'Bericht niet gevonden' });
+    }
+
+    res.json({ status: 'success', data: null });
+  } catch (error) {
+    res.status(400).json({ status: 'error', message: foutmelding(error) });
+  }
+}
