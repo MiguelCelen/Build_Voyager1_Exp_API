@@ -1,0 +1,96 @@
+[
+  {
+    "id": "lancering",
+    "type": "lancering",
+    "eyebrow": "5 september 1977",
+    "titel": "Eén lichtdag van huis",
+    "tekst": "Voyager 1 is onderweg. Scroll mee van de lancering tot vandaag.",
+    "datum": "1977-09-05",
+    "ae": 1,
+    "camera": {
+      "kader": { "pos": [14, 2, 16], "look": [0, 4, 0] }
+    },
+    "kop": "VOYAGER I"
+  },
+  {
+    "id": "aanboord",
+    "type": "onderdeel",
+    "eyebrow": "Kort na de start",
+    "titel": "Een brief voor de sterren",
+    "tekst": "Aan boord hangt een vergulde plaat met geluiden, muziek en groeten in tientallen talen. Voor als iemand haar ooit vindt.",
+    "datum": "1977-09-05",
+    "ae": 4,
+    "feit": { "waarde": "55", "label": "talen waarin de plaat \"hallo\" zegt" },
+    "camera": { "pos": [3.8, 0.8, 2.0], "look": [0.86, 0, 0] },
+    "label": { "tekst": "Golden Record", "punt": [0.86, 0.32, 0.1] },
+    "kop": "GOUDEN PLAAT"
+  },
+  {
+    "id": "jupiter",
+    "type": "planeet",
+    "eyebrow": "5 maart 1979",
+    "titel": "Een zwieper van Jupiter",
+    "tekst": "De zwaartekracht van Jupiter slingert Voyager verder naar Saturnus. Onderweg ontdekt de sonde een zwakke ring rond de reuzenplaneet.",
+    "datum": "1979-03-05",
+    "ae": 5.2,
+    "focus": "Jupiter",
+    "camera": {
+      "kader": { "pos": [3, 12, 26] }
+    },
+    "kop": "JUPITER"
+  },
+  {
+    "id": "saturnus",
+    "type": "planeet",
+    "eyebrow": "12 november 1980",
+    "titel": "Langs de ringen van Saturnus",
+    "tekst": "Voyager scheert langs de ringen en de maan Titan. Daarna buigt haar baan weg uit het vlak van de planeten, de leegte in.",
+    "datum": "1980-11-12",
+    "ae": 9.6,
+    "focus": "Saturnus",
+    "camera": {
+      "kader": { "pos": [3, 14, 30] }
+    },
+    "kop": "SATURNUS"
+  },
+  {
+    "id": "palebluedot",
+    "type": "planeet",
+    "eyebrow": "14 februari 1990",
+    "titel": "Eén laatste blik achterom",
+    "tekst": "Op 6 miljard kilometer draait Voyager haar camera om en fotografeert de planeten. De aarde is een stipje in een straal zonlicht. Het zijn de laatste foto's die ze ooit neemt.",
+    "datum": "1990-02-14",
+    "ae": 40.5,
+    "effect": "planeten",
+    "feit": { "waarde": "6 mld km", "label": "van de aarde, op dat moment" },
+    "camera": {
+      "kader": { "pos": [18, 12, 26], "look": [-30, 0, 0] }
+    },
+    "kop": "BLAUWE STIP"
+  },
+  {
+    "id": "heliopauze",
+    "type": "planeet",
+    "eyebrow": "25 augustus 2012",
+    "titel": "Buiten de bubbel van de zon",
+    "tekst": "Voyager passeert de grijze rand waar de zonnewind ophoudt. Voor het eerst vliegt iets wat mensen bouwden tussen de sterren.",
+    "datum": "2012-08-25",
+    "ae": 121,
+    "feit": { "waarde": "121 AE", "label": "van de zon, voorbij de heliopauze" },
+    "camera": {
+      "kader": { "pos": [-16, 14, 24], "look": [-4, 0, 0] }
+    },
+    "kop": "HELIOPAUZE"
+  },
+  {
+    "id": "bericht",
+    "type": "bericht",
+    "eyebrow": "Jouw beurt",
+    "titel": "Stuur Voyager een bericht",
+    "tekst": "Je bericht vertrekt als signaal van de aarde. Je krijgt een ontvangstbewijs met de echte reistijd en het exacte moment waarop het zou aankomen.",
+    "camera": { "pos": [7, 4.2, -13.5], "look": [-1, 0, 40] },
+    "effect": "lijn",
+    "datum": "2026-11-18",
+    "kop": "BERICHT"
+  }
+]
