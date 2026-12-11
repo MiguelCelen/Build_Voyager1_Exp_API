@@ -1,4 +1,5 @@
 import Bericht from '../../../models/api/v1/Bericht.js';
+import { afstand, lichttijd } from '../../../lib/voyager.js';
 
 export function metStatus(doc, nu = Date.now()) {
   const bericht = doc.toObject();
@@ -19,4 +20,29 @@ export async function list(req, res) {
     status: 'success',
     data: { berichten: berichten.map((bericht) => metStatus(bericht, nu)) },
   });
+}
+
+export async function create(req, res) {
+  try {
+    const { naam, tekst } = req.body ?? {};
+    const nu = Date.now();
+    const reistijd = lichttijd(nu);
+    const laatste = await Bericht.findOne().sort({ groef: -1 });
+
+    const bericht = await Bericht.create({
+      naam,
+      tekst,
+      verzonden: nu,
+      afstand_km: Math.round(afstand(nu)),
+      reistijd_s: Math.round(reistijd),
+      aankomst: Math.round(nu + reistijd * 1000),
+      antwoord_ten_vroegste: Math.round(nu + 2 * reistijd * 1000),
+      groef: (laatste?.groef ?? 0) + 1,
+    });
+
+    res.status(201).json({ status: 'success', data: metStatus(bericht, nu) });
+  } catch (error) {
+    const melding = error.errors ? Object.values(error.errors)[0].message : error.message;
+    res.status(400).json({ status: 'error', message: melding });
+  }
 }
