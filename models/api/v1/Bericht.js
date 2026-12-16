@@ -20,6 +20,16 @@ const berichtSchema = new mongoose.Schema(
     aankomst: Number,
     antwoord_ten_vroegste: Number,
     groef: Number,
+    breedte: {
+      type: Number,
+      min: [-90, 'De breedtegraad moet tussen -90 en 90 liggen'],
+      max: [90, 'De breedtegraad moet tussen -90 en 90 liggen'],
+    },
+    lengte: {
+      type: Number,
+      min: [-180, 'De lengtegraad moet tussen -180 en 180 liggen'],
+      max: [180, 'De lengtegraad moet tussen -180 en 180 liggen'],
+    },
   },
   { collection: 'berichten' }
 );
