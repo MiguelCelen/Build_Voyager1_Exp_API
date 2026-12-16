@@ -28,7 +28,7 @@ export async function list(req, res) {
 
 export async function create(req, res) {
   try {
-    const { naam, tekst } = req.body ?? {};
+    const { naam, tekst, breedte, lengte } = req.body ?? {};
     const nu = Date.now();
     const reistijd = lichttijd(nu);
     const laatste = await Bericht.findOne().sort({ groef: -1 });
@@ -36,6 +36,8 @@ export async function create(req, res) {
     const bericht = await Bericht.create({
       naam,
       tekst,
+      breedte,
+      lengte,
       verzonden: nu,
       afstand_km: Math.round(afstand(nu)),
       reistijd_s: Math.round(reistijd),
